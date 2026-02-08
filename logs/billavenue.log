@@ -1,0 +1,113 @@
+2026-02-08T16:46:31.976+05:30  INFO 14592 --- [billavenue-integration] [main] com.OneIndiaPay.BbpsApplicationTests     : Starting BbpsApplicationTests using Java 17.0.12 with PID 14592 (started by hp in C:\Users\hp\Downloads\OneIndiaPay\BBPS)
+2026-02-08T16:46:31.978+05:30  INFO 14592 --- [billavenue-integration] [main] com.OneIndiaPay.BbpsApplicationTests     : No active profile set, falling back to 1 default profile: "default"
+2026-02-08T16:46:33.456+05:30  INFO 14592 --- [billavenue-integration] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+2026-02-08T16:46:33.502+05:30  INFO 14592 --- [billavenue-integration] [main] com.OneIndiaPay.BbpsApplicationTests     : Started BbpsApplicationTests in 1.77 seconds (process running for 2.637)
+2026-02-08T17:25:47.511+05:30  INFO 2040 --- [billavenue-integration] [main] com.OneIndiaPay.BbpsApplication          : Starting BbpsApplication using Java 17.0.12 with PID 2040 (C:\Users\hp\Downloads\OneIndiaPay\BBPS\target\classes started by hp in C:\Users\hp\Downloads\OneIndiaPay\BBPS)
+2026-02-08T17:25:47.514+05:30  INFO 2040 --- [billavenue-integration] [main] com.OneIndiaPay.BbpsApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-02-08T17:25:48.378+05:30  INFO 2040 --- [billavenue-integration] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-02-08T17:25:48.387+05:30  INFO 2040 --- [billavenue-integration] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-02-08T17:25:48.387+05:30  INFO 2040 --- [billavenue-integration] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-02-08T17:25:48.436+05:30  INFO 2040 --- [billavenue-integration] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-02-08T17:25:48.436+05:30  INFO 2040 --- [billavenue-integration] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 888 ms
+2026-02-08T17:25:48.929+05:30  INFO 2040 --- [billavenue-integration] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+2026-02-08T17:25:48.987+05:30  INFO 2040 --- [billavenue-integration] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-02-08T17:25:49.002+05:30  INFO 2040 --- [billavenue-integration] [main] com.OneIndiaPay.BbpsApplication          : Started BbpsApplication in 1.8 seconds (process running for 2.314)
+2026-02-08T17:25:49.370+05:30  INFO 2040 --- [billavenue-integration] [RMI TCP Connection(10)-127.0.0.1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-08T17:25:49.370+05:30  INFO 2040 --- [billavenue-integration] [RMI TCP Connection(10)-127.0.0.1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-02-08T17:25:49.371+05:30  INFO 2040 --- [billavenue-integration] [RMI TCP Connection(10)-127.0.0.1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-02-08T17:29:23.735+05:30  INFO 2040 --- [billavenue-integration] [RMI TCP Connection(14)-127.0.0.1] inMXBeanRegistrar$SpringApplicationAdmin : Application shutdown requested.
+2026-02-08T17:29:25.592+05:30  INFO 17592 --- [billavenue-integration] [main] com.OneIndiaPay.BbpsApplication          : Starting BbpsApplication using Java 17.0.12 with PID 17592 (C:\Users\hp\Downloads\OneIndiaPay\BBPS\target\classes started by hp in C:\Users\hp\Downloads\OneIndiaPay\BBPS)
+2026-02-08T17:29:25.594+05:30  INFO 17592 --- [billavenue-integration] [main] com.OneIndiaPay.BbpsApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-02-08T17:29:26.441+05:30  INFO 17592 --- [billavenue-integration] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-02-08T17:29:26.448+05:30  INFO 17592 --- [billavenue-integration] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-02-08T17:29:26.448+05:30  INFO 17592 --- [billavenue-integration] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-02-08T17:29:26.499+05:30  INFO 17592 --- [billavenue-integration] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-02-08T17:29:26.499+05:30  INFO 17592 --- [billavenue-integration] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 869 ms
+2026-02-08T17:29:26.978+05:30  INFO 17592 --- [billavenue-integration] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+2026-02-08T17:29:27.032+05:30  INFO 17592 --- [billavenue-integration] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-02-08T17:29:27.043+05:30  INFO 17592 --- [billavenue-integration] [main] com.OneIndiaPay.BbpsApplication          : Started BbpsApplication in 1.742 seconds (process running for 2.212)
+2026-02-08T17:29:27.581+05:30  INFO 17592 --- [billavenue-integration] [RMI TCP Connection(8)-127.0.0.1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-08T17:29:27.581+05:30  INFO 17592 --- [billavenue-integration] [RMI TCP Connection(8)-127.0.0.1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-02-08T17:29:27.582+05:30  INFO 17592 --- [billavenue-integration] [RMI TCP Connection(8)-127.0.0.1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-02-08T17:32:12.218+05:30  INFO 17592 --- [billavenue-integration] [RMI TCP Connection(12)-127.0.0.1] inMXBeanRegistrar$SpringApplicationAdmin : Application shutdown requested.
+2026-02-08T17:32:14.040+05:30  INFO 11124 --- [billavenue-integration] [main] com.OneIndiaPay.BbpsApplication          : Starting BbpsApplication using Java 17.0.12 with PID 11124 (C:\Users\hp\Downloads\OneIndiaPay\BBPS\target\classes started by hp in C:\Users\hp\Downloads\OneIndiaPay\BBPS)
+2026-02-08T17:32:14.043+05:30  INFO 11124 --- [billavenue-integration] [main] com.OneIndiaPay.BbpsApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-02-08T17:32:14.846+05:30  INFO 11124 --- [billavenue-integration] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-02-08T17:32:14.854+05:30  INFO 11124 --- [billavenue-integration] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-02-08T17:32:14.854+05:30  INFO 11124 --- [billavenue-integration] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-02-08T17:32:14.900+05:30  INFO 11124 --- [billavenue-integration] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-02-08T17:32:14.902+05:30  INFO 11124 --- [billavenue-integration] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 826 ms
+2026-02-08T17:32:15.326+05:30  INFO 11124 --- [billavenue-integration] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoint(s) beneath base path '/actuator'
+2026-02-08T17:32:15.374+05:30  INFO 11124 --- [billavenue-integration] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-02-08T17:32:15.384+05:30  INFO 11124 --- [billavenue-integration] [main] com.OneIndiaPay.BbpsApplication          : Started BbpsApplication in 1.621 seconds (process running for 2.082)
+2026-02-08T17:32:16.013+05:30  INFO 11124 --- [billavenue-integration] [RMI TCP Connection(10)-127.0.0.1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-08T17:32:16.013+05:30  INFO 11124 --- [billavenue-integration] [RMI TCP Connection(10)-127.0.0.1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-02-08T17:32:16.014+05:30  INFO 11124 --- [billavenue-integration] [RMI TCP Connection(10)-127.0.0.1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-02-08T17:32:18.515+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 1: Starting hex decryption
+2026-02-08T17:32:18.516+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 2: Decoding working key from hex
+2026-02-08T17:32:18.518+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 3: Key decoded, length: 16
+2026-02-08T17:32:18.520+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 4: Decoding IV from hex
+2026-02-08T17:32:18.520+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 5: IV decoded, length: 16
+2026-02-08T17:32:18.520+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 6: Decoding encrypted data from hex
+2026-02-08T17:32:18.520+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 7: Encrypted data decoded, length: 304
+2026-02-08T17:32:18.520+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 8: Calling decrypt method
+2026-02-08T17:32:18.520+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 1: Creating SecretKeySpec
+2026-02-08T17:32:18.520+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 2: SecretKeySpec created
+2026-02-08T17:32:18.520+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 3: Creating IvParameterSpec
+2026-02-08T17:32:18.520+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 4: IvParameterSpec created
+2026-02-08T17:32:18.520+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 5: Getting Cipher instance (AES/CBC/PKCS5Padding)
+2026-02-08T17:32:18.533+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 6: Cipher instance obtained
+2026-02-08T17:32:18.534+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 7: Initializing cipher in DECRYPT_MODE
+2026-02-08T17:32:18.534+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 8: Cipher initialized
+2026-02-08T17:32:18.534+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 9: Performing doFinal on encrypted bytes (length: 304)
+2026-02-08T17:32:18.534+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [BASE64] Step 1: Starting base64 decryption
+2026-02-08T17:32:18.534+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [BASE64] Step 2: Decoding working key from hex
+2026-02-08T17:32:18.536+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [BASE64] Step 3: Key decoded, length: 16
+2026-02-08T17:32:18.536+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [BASE64] Step 4: Decoding IV from hex
+2026-02-08T17:32:18.536+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [BASE64] Step 5: IV decoded, length: 16
+2026-02-08T17:32:18.536+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [BASE64] Step 6: Decoding encrypted data from base64
+2026-02-08T17:32:18.536+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [BASE64] Step 7: Encrypted data decoded, length: 456
+2026-02-08T17:32:18.536+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [BASE64] Step 8: Calling decrypt method
+2026-02-08T17:32:18.536+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 1: Creating SecretKeySpec
+2026-02-08T17:32:18.536+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 2: SecretKeySpec created
+2026-02-08T17:32:18.536+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 3: Creating IvParameterSpec
+2026-02-08T17:32:18.536+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 4: IvParameterSpec created
+2026-02-08T17:32:18.536+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 5: Getting Cipher instance (AES/CBC/PKCS5Padding)
+2026-02-08T17:32:18.536+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 6: Cipher instance obtained
+2026-02-08T17:32:18.537+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 7: Initializing cipher in DECRYPT_MODE
+2026-02-08T17:32:18.537+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 8: Cipher initialized
+2026-02-08T17:32:18.537+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 9: Performing doFinal on encrypted bytes (length: 456)
+2026-02-08T17:32:18.537+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DIRECT] Step 1: Starting direct bytes decryption
+2026-02-08T17:32:18.537+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DIRECT] Step 2: Decoding working key from hex
+2026-02-08T17:32:18.537+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DIRECT] Step 3: Key decoded, length: 16
+2026-02-08T17:32:18.537+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DIRECT] Step 4: Decoding IV from hex
+2026-02-08T17:32:18.537+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DIRECT] Step 5: IV decoded, length: 16
+2026-02-08T17:32:18.538+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DIRECT] Step 6: Converting encrypted string to bytes (ISO-8859-1)
+2026-02-08T17:32:18.538+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DIRECT] Step 7: Encrypted bytes length: 608
+2026-02-08T17:32:18.538+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DIRECT] Step 8: Calling decrypt method
+2026-02-08T17:32:18.538+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 1: Creating SecretKeySpec
+2026-02-08T17:32:18.538+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 2: SecretKeySpec created
+2026-02-08T17:32:18.538+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 3: Creating IvParameterSpec
+2026-02-08T17:32:18.538+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 4: IvParameterSpec created
+2026-02-08T17:32:18.538+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 5: Getting Cipher instance (AES/CBC/PKCS5Padding)
+2026-02-08T17:32:18.538+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 6: Cipher instance obtained
+2026-02-08T17:32:18.538+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 7: Initializing cipher in DECRYPT_MODE
+2026-02-08T17:32:18.538+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 8: Cipher initialized
+2026-02-08T17:32:18.538+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 9: Performing doFinal on encrypted bytes (length: 608)
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 1: Starting hex decryption
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 2: Decoding working key from hex
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 3: Key decoded, length: 16
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 4: Decoding IV from hex
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 5: IV decoded, length: 16
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 6: Decoding encrypted data from hex
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 7: Encrypted data decoded, length: 304
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [HEX] Step 8: Calling decrypt method
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 1: Creating SecretKeySpec
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 2: SecretKeySpec created
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 3: Creating IvParameterSpec
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 4: IvParameterSpec created
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 5: Getting Cipher instance (AES/CBC/PKCS5Padding)
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 6: Cipher instance obtained
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 7: Initializing cipher in DECRYPT_MODE
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 8: Cipher initialized
+2026-02-08T17:32:18.539+05:30  INFO 11124 --- [billavenue-integration] [http-nio-8080-exec-1] c.O.c.DecryptionDebugController          : [DECRYPT] Step 9: Performing doFinal on encrypted bytes (length: 304)
