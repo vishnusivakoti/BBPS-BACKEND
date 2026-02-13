@@ -116,6 +116,7 @@ public class BillFetchService {
             log.info("Decrypted XML Response:\n{}", decryptedResponse);
             
             BillFetchResponse billFetchResponse = convertFromXml(decryptedResponse);
+            billFetchResponse.setRequestId(requestId); // Set the requestId for payment reference
             log.info("=== Bill Fetch completed. Response Code: {} ===", billFetchResponse.getResponseCode());
             
             return billFetchResponse;
@@ -131,6 +132,7 @@ public class BillFetchService {
             JAXBContext context = JAXBContext.newInstance(BillFetchRequest.class);
             Marshaller marshaller = context.createMarshaller();
             marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, false);
+            marshaller.setProperty(Marshaller.JAXB_FRAGMENT, true); // Remove XML declaration
             marshaller.setProperty(Marshaller.JAXB_ENCODING, "UTF-8");
             
             StringWriter writer = new StringWriter();

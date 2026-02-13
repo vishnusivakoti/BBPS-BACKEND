@@ -35,6 +35,15 @@ public class BillFetchRequest {
         
         @XmlElement(name = "mac")
         private String mac;
+        
+        @XmlElement(name = "imei")
+        private String imei;
+        
+        @XmlElement(name = "os")
+        private String os;
+        
+        @XmlElement(name = "app")
+        private String app;
     }
     
     @Data

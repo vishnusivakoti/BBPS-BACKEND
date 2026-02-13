@@ -13,6 +13,9 @@ import java.util.List;
 @AllArgsConstructor
 @XmlRootElement(name = "billPaymentRequest")
 @XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(propOrder = {"agentId", "billerAdhoc", "agentDeviceInfo", "customerInfo", "billerId", 
+                      "inputParams", "billerResponse", "additionalInfo", "paymentRefId", 
+                      "amountInfo", "paymentMethod", "paymentInfo"})
 public class BillPaymentRequest {
     
     @XmlElement(name = "agentId")
@@ -32,6 +35,15 @@ public class BillPaymentRequest {
     
     @XmlElement(name = "inputParams")
     private InputParams inputParams;
+    
+    @XmlElement(name = "billerResponse")
+    private BillerResponse billerResponse;
+    
+    @XmlElement(name = "additionalInfo")
+    private AdditionalInfo additionalInfo;
+    
+    @XmlElement(name = "paymentRefId")
+    private String paymentRefId;
     
     @XmlElement(name = "amountInfo")
     private AmountInfo amountInfo;
@@ -66,6 +78,7 @@ public class BillPaymentRequest {
     
     @Data
     @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(propOrder = {"customerMobile", "customerEmail", "customerAdhaar", "REMITTER_NAME", "customerPan"})
     public static class CustomerInfo {
         @XmlElement(name = "customerMobile")
         private String customerMobile;
@@ -75,6 +88,10 @@ public class BillPaymentRequest {
         
         @XmlElement(name = "customerAdhaar")
         private String customerAdhaar;
+        
+        @XmlElement(name = "REMITTER_NAME")
+        @com.fasterxml.jackson.annotation.JsonProperty("REMITTER_NAME")
+        private String REMITTER_NAME;
         
         @XmlElement(name = "customerPan")
         private String customerPan;
@@ -108,6 +125,12 @@ public class BillPaymentRequest {
         
         @XmlElement(name = "custConvFee")
         private String custConvFee = "0";
+        
+        @XmlElement(name = "CCF1")
+        private String CCF1;
+        
+        @XmlElement(name = "amountTags")
+        private String amountTags;
     }
     
     @Data
@@ -138,5 +161,54 @@ public class BillPaymentRequest {
         
         @XmlElement(name = "infoValue")
         private String infoValue;
+    }
+    
+    @Data
+    @XmlAccessorType(XmlAccessType.FIELD)
+    public static class BillerResponse {
+        @XmlElement(name = "billAmount")
+        private String billAmount;
+        
+        @XmlElement(name = "billDate")
+        private String billDate;
+        
+        @XmlElement(name = "billNumber")
+        private String billNumber;
+        
+        @XmlElement(name = "billPeriod")
+        private String billPeriod;
+        
+        @XmlElement(name = "customerName")
+        private String customerName;
+        
+        @XmlElement(name = "dueDate")
+        private String dueDate;
+        
+        @XmlElement(name = "amountOptions")
+        private AmountOptions amountOptions;
+    }
+    
+    @Data
+    @XmlAccessorType(XmlAccessType.FIELD)
+    public static class AmountOptions {
+        @XmlElement(name = "option")
+        private List<Option> option;
+    }
+    
+    @Data
+    @XmlAccessorType(XmlAccessType.FIELD)
+    public static class Option {
+        @XmlElement(name = "amountName")
+        private String amountName;
+        
+        @XmlElement(name = "amountValue")
+        private String amountValue;
+    }
+    
+    @Data
+    @XmlAccessorType(XmlAccessType.FIELD)
+    public static class AdditionalInfo {
+        @XmlElement(name = "info")
+        private List<Info> info;
     }
 }

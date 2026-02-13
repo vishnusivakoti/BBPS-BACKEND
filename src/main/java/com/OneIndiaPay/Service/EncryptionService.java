@@ -11,6 +11,7 @@ import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 
 @Slf4j
 @Service
@@ -22,8 +23,8 @@ public class EncryptionService {
     /**
      * Encrypt plain text using AES-128 CBC
      * @param plainText - Data to encrypt
-     * @param workingKey - 128-bit key in hex format (32 characters)
-     * @param iv - Initialization Vector in hex format (32 characters)
+     * @param workingKey - Working key (will be MD5 hashed)
+     * @param iv - Initialization Vector (not used, fixed IV is used)
      * @return Encrypted data in hex format
      */
     public String encrypt(String plainText, String workingKey, String iv) {
@@ -31,9 +32,13 @@ public class EncryptionService {
             log.debug("Starting encryption...");
             log.debug("Plain text length: {}", plainText.length());
             
-            // Decode hex strings to bytes
-            byte[] keyBytes = Hex.decodeHex(workingKey.toCharArray());
-            byte[] ivBytes = Hex.decodeHex(iv.toCharArray());
+            // MD5 hash the working key and convert to bytes
+            MessageDigest md = MessageDigest.getInstance("MD5");
+            byte[] keyBytes = md.digest(workingKey.getBytes(StandardCharsets.UTF_8));
+            
+            // Fixed IV as per BillAvenue specification
+            byte[] ivBytes = new byte[]{0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 
+                                        0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f};
             
             log.debug("Key bytes length: {}, IV bytes length: {}", keyBytes.length, ivBytes.length);
             
@@ -52,9 +57,6 @@ public class EncryptionService {
             log.debug("Encryption successful. Encrypted length: {}", encryptedHex.length());
             return encryptedHex;
             
-        } catch (DecoderException e) {
-            log.error("Hex decoding failed. Check working key and IV format", e);
-            throw new RuntimeException("Invalid hex format for key or IV", e);
         } catch (Exception e) {
             log.error("Encryption failed", e);
             throw new RuntimeException("Encryption failed: " + e.getMessage(), e);
@@ -64,8 +66,8 @@ public class EncryptionService {
     /**
      * Decrypt encrypted text using AES-128 CBC
      * @param encryptedText - Encrypted data in hex format
-     * @param workingKey - 128-bit key in hex format
-     * @param iv - Initialization Vector in hex format
+     * @param workingKey - Working key (will be MD5 hashed)
+     * @param iv - Initialization Vector (not used, fixed IV is used)
      * @return Decrypted plain text
      */
     public String decrypt(String encryptedText, String workingKey, String iv) {
@@ -73,20 +75,16 @@ public class EncryptionService {
             log.debug("Starting decryption...");
             log.debug("Encrypted text length: {}", encryptedText.length());
             
-            // Decode hex strings to bytes
-            byte[] keyBytes = Hex.decodeHex(workingKey.toCharArray());
-            byte[] ivBytes = Hex.decodeHex(iv.toCharArray());
+            // MD5 hash the working key and convert to bytes
+            MessageDigest md = MessageDigest.getInstance("MD5");
+            byte[] keyBytes = md.digest(workingKey.getBytes(StandardCharsets.UTF_8));
             
-            // Try hex decoding first, if fails, try direct byte conversion
-            byte[] encryptedBytes;
-            try {
-                encryptedBytes = Hex.decodeHex(encryptedText.toCharArray());
-                log.debug("Successfully decoded as hex");
-            } catch (DecoderException e) {
-                log.warn("Hex decoding failed, trying direct byte conversion");
-                // If not hex, try treating as direct bytes (ISO-8859-1 preserves byte values)
-                encryptedBytes = encryptedText.getBytes(StandardCharsets.ISO_8859_1);
-            }
+            // Fixed IV as per BillAvenue specification
+            byte[] ivBytes = new byte[]{0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 
+                                        0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f};
+            
+            // Decode hex encrypted text to bytes
+            byte[] encryptedBytes = Hex.decodeHex(encryptedText.toCharArray());
             
             log.debug("Encrypted bytes length: {}", encryptedBytes.length);
             

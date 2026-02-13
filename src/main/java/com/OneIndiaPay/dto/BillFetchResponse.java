@@ -12,6 +12,9 @@ public class BillFetchResponse {
     @XmlElement(name = "responseCode")
     private String responseCode;
     
+    @XmlElement(name = "requestId")
+    private String requestId;
+    
     @XmlElement(name = "inputParams")
     private InputParams inputParams;
     
@@ -20,6 +23,26 @@ public class BillFetchResponse {
     
     @XmlElement(name = "additionalInfo")
     private AdditionalInfo additionalInfo;
+    
+    @XmlElement(name = "errorInfo")
+    private ErrorInfo errorInfo;
+    
+    @Data
+    @XmlAccessorType(XmlAccessType.FIELD)
+    public static class ErrorInfo {
+        @XmlElement(name = "error")
+        private List<Error> error;
+    }
+    
+    @Data
+    @XmlAccessorType(XmlAccessType.FIELD)
+    public static class Error {
+        @XmlElement(name = "errorCode")
+        private String errorCode;
+        
+        @XmlElement(name = "errorMessage")
+        private String errorMessage;
+    }
     
     @Data
     @XmlAccessorType(XmlAccessType.FIELD)

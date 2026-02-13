@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "BBPS BillAvenue Integration",
+    "description": "API collection for BillAvenue BBPS integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/billavenue/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "billavenue", "health"]
+        }
+      }
+    },
+    {
+      "name": "Get Biller Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/billavenue/biller-info/OTME00005XXZ43",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "billavenue", "biller-info", "OTME00005XXZ43"]
+        }
+      }
+    },
+    {
+      "name": "Test Biller Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/billavenue/test/biller-info",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "billavenue", "test", "biller-info"]
+        }
+      }
+    },
+    {
+      "name": "Fetch Bill",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"agentId\": \"CC01CC01513515340681\",\n  \"billerId\": \"POCK00000NATDZ\",\n  \"agentDeviceInfo\": {\n    \"ip\": \"103.108.7.127\",\n    \"initChannel\": \"MOB\",\n    \"mac\": \"A1-B2-C3-D4-E5-F6\",\n    \"imei\": \"000000000000000\",\n    \"os\": \"android\",\n    \"app\": \"tripozo\"\n  },\n  \"customerInfo\": {\n    \"customerMobile\": \"8004480444\",\n    \"customerEmail\": \"divyeshsachan@gmail.com\"\n  },\n  \"inputParams\": {\n    \"input\": [\n      {\n        \"paramName\": \"MOBILE NUMBER\",\n        \"paramValue\": \"8004480444\"\n      }\n    ]\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/billavenue/bill-fetch",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "billavenue", "bill-fetch"]
+        }
+      }
+    },
+    {
+      "name": "Test Bill Fetch",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/billavenue/test/bill-fetch/POCK00000NATDZ/8004480444",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "billavenue", "test", "bill-fetch", "POCK00000NATDZ", "8004480444"]
+        }
+      }
+    },
+    {
+      "name": "Fetch Bill - HPCL",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"agentId\": \"CC01CC01513515340681\",\n  \"billerId\": \"HPCL00000NAT01\",\n  \"agentDeviceInfo\": {\n    \"ip\": \"192.168.2.183\",\n    \"initChannel\": \"INT\",\n    \"mac\": \"01-23-45-67-89-ab\"\n  },\n  \"customerInfo\": {\n    \"customerMobile\": \"9892506507\",\n    \"customerEmail\": \"abc@avenues.info\",\n    \"customerAdhaar\": \"548550008000\"\n  },\n  \"inputParams\": {\n    \"input\": [\n      {\n        \"paramName\": \"Consumer Number\",\n        \"paramValue\": \"90883000\"\n      },\n      {\n        \"paramName\": \"Distributor ID\",\n        \"paramValue\": \"13645300\"\n      }\n    ]\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/billavenue/bill-fetch",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "billavenue", "bill-fetch"]
+        }
+      }
+    },
+    {
+      "name": "Get Biller Info - Airtel",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/billavenue/biller-info/BILAVAIRTEL001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "v1", "billavenue", "biller-info", "BILAVAIRTEL001"]
+        }
+      }
+    }
+  ]
+}

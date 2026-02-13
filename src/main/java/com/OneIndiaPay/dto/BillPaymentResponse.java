@@ -1,5 +1,7 @@
 package com.OneIndiaPay.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 import javax.xml.bind.annotation.*;
@@ -8,6 +10,7 @@ import java.util.List;
 @Data
 @XmlRootElement(name = "ExtBillPayResponse")
 @XmlAccessorType(XmlAccessType.FIELD)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class BillPaymentResponse {
     
     @XmlElement(name = "responseCode")
@@ -44,7 +47,11 @@ public class BillPaymentResponse {
     private String custConvFee;
     
     @XmlElement(name = "errorInfo")
+    @JsonProperty("errorInfo")
     private ErrorInfo errorInfo;
+    
+    @JsonProperty("vErrorRootVO")
+    private ErrorInfo vErrorRootVO;
     
     @Data
     @XmlAccessorType(XmlAccessType.FIELD)
