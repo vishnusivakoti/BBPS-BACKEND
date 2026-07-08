@@ -31,4 +31,9 @@ public class ComplaintRegistrationRequest {
     
     @XmlElement(name = "complaintDisposition")
     private String complaintDisposition;
+    
+    // Additional fields for frontend (not sent to BillAvenue API)
+    private String customerMobile;
+    private String fromDate;
+    private String toDate;
 }

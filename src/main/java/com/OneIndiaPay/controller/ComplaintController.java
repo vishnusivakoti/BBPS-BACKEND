@@ -11,39 +11,52 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @RestController
-@RequestMapping("/api/v1/billavenue")
+@RequestMapping("/api/v1/billavenue/complaints")
 @RequiredArgsConstructor
 public class ComplaintController {
     
     private final ComplaintService complaintService;
     
-    @PostMapping("/complaint/register")
-    public ResponseEntity<ApiResponse<ComplaintRegistrationResponse>> registerComplaint(@RequestBody ComplaintRegistrationRequest request) {
-        log.info("API Request: POST /complaint/register for txnRefId: {}", request.getTxnRefId());
+    @PostMapping("/register")
+    public ResponseEntity<ApiResponse<ComplaintRegistrationResponse>> registerComplaint(
+            @RequestBody ComplaintRegistrationRequest request) {
+        log.info("API Request: POST /register for txnRefId: {}", request.getTxnRefId());
         
-        ComplaintRegistrationResponse response = complaintService.registerComplaint(request);
-        
-        return ResponseEntity.ok(ApiResponse.success("Complaint registered successfully", response));
+        try {
+            ComplaintRegistrationResponse response = complaintService.registerComplaint(request);
+            return ResponseEntity.ok(ApiResponse.success("Complaint registered successfully", response));
+        } catch (Exception e) {
+            log.error("Error registering complaint", e);
+            return ResponseEntity.ok(ApiResponse.error("Failed to register complaint", e.getMessage()));
+        }
     }
     
-    @PostMapping("/complaint/track")
+    @PostMapping("/track")
     public ResponseEntity<ApiResponse<ComplaintTrackingResponse>> trackComplaint(@RequestBody ComplaintTrackingRequest request) {
-        log.info("API Request: POST /complaint/track for complaintId: {}", request.getComplaintId());
+        log.info("API Request: POST /track for complaintId: {}", request.getComplaintId());
         
-        ComplaintTrackingResponse response = complaintService.trackComplaint(request);
-        
-        return ResponseEntity.ok(ApiResponse.success("Complaint status retrieved successfully", response));
+        try {
+            ComplaintTrackingResponse response = complaintService.trackComplaint(request);
+            return ResponseEntity.ok(ApiResponse.success("Complaint status retrieved successfully", response));
+        } catch (Exception e) {
+            log.error("Error tracking complaint", e);
+            return ResponseEntity.ok(ApiResponse.error("Failed to track complaint", e.getMessage()));
+        }
     }
     
-    @GetMapping("/complaint/track/{complaintId}")
+    @GetMapping("/track/{complaintId}")
     public ResponseEntity<ApiResponse<ComplaintTrackingResponse>> trackComplaintByPath(@PathVariable String complaintId) {
-        log.info("API Request: GET /complaint/track/{}", complaintId);
+        log.info("API Request: GET /track/{}", complaintId);
         
-        ComplaintTrackingRequest request = new ComplaintTrackingRequest();
-        request.setComplaintId(complaintId);
-        
-        ComplaintTrackingResponse response = complaintService.trackComplaint(request);
-        
-        return ResponseEntity.ok(ApiResponse.success("Complaint status retrieved successfully", response));
+        try {
+            ComplaintTrackingRequest request = new ComplaintTrackingRequest();
+            request.setComplaintId(complaintId);
+            
+            ComplaintTrackingResponse response = complaintService.trackComplaint(request);
+            return ResponseEntity.ok(ApiResponse.success("Complaint status retrieved successfully", response));
+        } catch (Exception e) {
+            log.error("Error tracking complaint", e);
+            return ResponseEntity.ok(ApiResponse.error("Failed to track complaint", e.getMessage()));
+        }
     }
 }

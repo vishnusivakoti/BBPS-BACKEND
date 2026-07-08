@@ -18,7 +18,9 @@ import org.springframework.web.client.RestTemplate;
 
 import com.OneIndiaPay.config.BillAvenueConfig;
 import com.OneIndiaPay.dto.*;
+import com.OneIndiaPay.entity.Complaint;
 import com.OneIndiaPay.exception.BillAvenueException;
+import com.OneIndiaPay.repository.ComplaintRepository;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -32,6 +34,8 @@ public class ComplaintService {
     private final EncryptionService encryptionService;
     private final RequestIdGenerator requestIdGenerator;
     private final RestTemplate restTemplate;
+    private final SmsService smsService;
+    private final ComplaintRepository complaintRepository;
     
     public ComplaintRegistrationResponse registerComplaint(ComplaintRegistrationRequest request) {
         
@@ -75,6 +79,12 @@ public class ComplaintService {
             
             ComplaintRegistrationResponse regResponse = convertFromXml(decryptedResponse, ComplaintRegistrationResponse.class);
             log.info("=== Complaint Registration completed. Complaint ID: {} ===", regResponse.getComplaintId());
+            
+            // Send SMS for successful complaint registration
+            if (regResponse.getComplaintId() != null && !regResponse.getComplaintId().isEmpty()) {
+                saveComplaintToDatabase(request, regResponse);
+                sendComplaintRegistrationSms(request, regResponse);
+            }
             
             return regResponse;
             
@@ -167,4 +177,34 @@ public class ComplaintService {
             throw new RuntimeException("XML parsing failed: " + e.getMessage(), e);
         }
     }
-}
+    
+    private void sendComplaintRegistrationSms(ComplaintRegistrationRequest request, ComplaintRegistrationResponse response) {
+        try {
+            if (request.getCustomerMobile() != null && !request.getCustomerMobile().isEmpty()) {
+                smsService.sendComplaintRegistrationSms(request.getCustomerMobile(), request.getTxnRefId(), response.getComplaintId());
+            }
+        } catch (Exception e) {
+            log.error("Failed to send complaint registration SMS", e);
+        }
+    }
+    
+    private void saveComplaintToDatabase(ComplaintRegistrationRequest request, ComplaintRegistrationResponse response) {
+        try {
+            Complaint complaint = new Complaint();
+            complaint.setComplaintId(response.getComplaintId());
+            complaint.setComplaintType(request.getComplaintType());
+            complaint.setTxnRefId(request.getTxnRefId());
+            complaint.setComplaintDesc(request.getComplaintDesc());
+            complaint.setComplaintDisposition(request.getComplaintDisposition());
+            complaint.setCustomerMobile(request.getCustomerMobile());
+            complaint.setFromDate(request.getFromDate());
+            complaint.setToDate(request.getToDate());
+            complaint.setStatus(Complaint.ComplaintStatus.PENDING);
+            
+            complaintRepository.save(complaint);
+            log.info("Complaint saved to database: {}", complaint.getComplaintId());
+        } catch (Exception e) {
+            log.error("Failed to save complaint to database", e);
+        }
+    }
+    }

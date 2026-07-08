@@ -3,6 +3,8 @@ package com.OneIndiaPay.Service;
 
 import java.io.StringReader;
 import java.io.StringWriter;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import javax.xml.bind.JAXBContext;
@@ -23,7 +25,11 @@ import com.OneIndiaPay.config.BillAvenueConfig;
 import com.OneIndiaPay.dto.BillAvenueApiResponse;
 import com.OneIndiaPay.dto.BillerInfoRequest;
 import com.OneIndiaPay.dto.BillerInfoResponse;
+import com.OneIndiaPay.dto.BillerSummary;
 import com.OneIndiaPay.entity.BillerInfo;
+import com.OneIndiaPay.entity.BillerInputParam;
+import com.OneIndiaPay.entity.BillerPaymentChannel;
+import com.OneIndiaPay.entity.BillerPaymentMode;
 import com.OneIndiaPay.exception.BillAvenueException;
 import com.OneIndiaPay.repository.BillerInfoRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -147,8 +153,7 @@ public class BillerInfoService {
             log.info("=== Biller Info Request completed successfully. Response Code: {} ===", 
                     billerInfoResponse.getResponseCode());
             
-            // Step 10: Save to database
-            saveBillerInfoToDatabase(billerInfoResponse, decryptedResponse);
+            // DO NOT save to database - only GET for checking
             
             return billerInfoResponse;
             
@@ -234,23 +239,77 @@ public class BillerInfoService {
             BillerInfo entity = new BillerInfo();
             entity.setBillerId(billerData.getBillerId());
             entity.setBillerName(billerData.getBillerName());
+            entity.setBillerAliasName(billerData.getBillerAliasName());
             entity.setBillerCategory(billerData.getBillerCategory());
             entity.setBillerAdhoc(billerData.getBillerAdhoc());
-            entity.setBillerFetchRequirement(billerData.getBillerFetchRequiremet());
             entity.setBillerCoverage(billerData.getBillerCoverage());
-            entity.setBillerAcceptsAdhoc(billerData.getBillerAdhoc());
-            entity.setBillerPaymentModes(billerData.getBillerPaymentExactness());
-            entity.setPaymentAmountExactness(billerData.getBillerPaymentExactness());
+            entity.setBillerFetchRequirement(billerData.getBillerFetchRequiremet());
+            entity.setBillerPaymentExactness(billerData.getBillerPaymentExactness());
+            entity.setBillerSupportBillValidation(billerData.getBillerSupportBillValidation());
+            entity.setBillerAmountOptions(billerData.getBillerAmountOptions());
+            entity.setRechargeAmountInValidationRequest(billerData.getRechargeAmountInValidationRequest());
+            entity.setSupportPendingStatus("Yes".equalsIgnoreCase(billerData.getSupportPendingStatus()));
+            entity.setSupportDeemed("Yes".equalsIgnoreCase(billerData.getSupportDeemed()));
+            entity.setBillerTimeout(billerData.getBillerTimeout());
+            entity.setBillerAdditionalInfo(billerData.getBillerAdditionalInfo());
+            entity.setPlanMdmRequirement(billerData.getPlanMdmRequirement());
+            entity.setBillerResponseType(billerData.getBillerResponseType());
+            entity.setBillerStatus(billerData.getBillerStatus());
             entity.setRawResponse(rawXml);
             
-            if (billerData.getBillerInputParams() != null) {
-                entity.setInputParams(objectMapper.writeValueAsString(billerData.getBillerInputParams()));
+            // Save input params
+            if (billerData.getBillerInputParams() != null && billerData.getBillerInputParams().getParamInfo() != null) {
+                List<BillerInputParam> inputParams = new ArrayList<>();
+                for (BillerInfoResponse.ParamInfo param : billerData.getBillerInputParams().getParamInfo()) {
+                    BillerInputParam inputParam = new BillerInputParam();
+                    inputParam.setBillerInfo(entity);
+                    inputParam.setParamName(param.getParamName());
+                    inputParam.setDataType(param.getDataType());
+                    inputParam.setIsOptional(param.getIsOptional());
+                    inputParam.setMinLength(param.getMinLength());
+                    inputParam.setMaxLength(param.getMaxLength());
+                    inputParam.setVisibility(param.getVisibility());
+                    inputParams.add(inputParam);
+                }
+                entity.setBillerInputParams(inputParams);
             }
-            if (billerData.getBillerPaymentModes() != null) {
-                entity.setBillerResponseParams(objectMapper.writeValueAsString(billerData.getBillerPaymentModes()));
+            
+            // Save payment modes
+            if (billerData.getBillerPaymentModes() != null && billerData.getBillerPaymentModes().getPaymentModeInfo() != null) {
+                List<BillerPaymentMode> paymentModes = new ArrayList<>();
+                for (BillerInfoResponse.PaymentModeInfo mode : billerData.getBillerPaymentModes().getPaymentModeInfo()) {
+                    BillerPaymentMode paymentMode = new BillerPaymentMode();
+                    paymentMode.setBillerInfo(entity);
+                    paymentMode.setPaymentModeName(mode.getPaymentMode());
+                    paymentMode.setMinAmount(mode.getMinAmount());
+                    paymentMode.setMaxAmount(mode.getMaxAmount());
+                    paymentModes.add(paymentMode);
+                }
+                entity.setBillerPaymentModes(paymentModes);
             }
-            if (billerData.getBillerPaymentChannels() != null) {
-                entity.setPaymentChannels(objectMapper.writeValueAsString(billerData.getBillerPaymentChannels()));
+            
+            // Save payment channels
+            if (billerData.getBillerPaymentChannels() != null && billerData.getBillerPaymentChannels().getPaymentChannelInfo() != null) {
+                List<BillerPaymentChannel> paymentChannels = new ArrayList<>();
+                for (BillerInfoResponse.PaymentChannelInfo channel : billerData.getBillerPaymentChannels().getPaymentChannelInfo()) {
+                    BillerPaymentChannel paymentChannel = new BillerPaymentChannel();
+                    paymentChannel.setBillerInfo(entity);
+                    paymentChannel.setPaymentChannelName(channel.getPaymentChannelName());
+                    paymentChannel.setMinAmount(channel.getMinAmount());
+                    paymentChannel.setMaxAmount(channel.getMaxAmount());
+                    paymentChannels.add(paymentChannel);
+                }
+                entity.setBillerPaymentChannels(paymentChannels);
+            }
+            
+            // Save additional info payment as JSON
+            if (billerData.getBillerAdditionalInfoPayment() != null) {
+                entity.setBillerAdditionalInfoPayment(objectMapper.writeValueAsString(billerData.getBillerAdditionalInfoPayment()));
+            }
+            
+            // Save plan additional info as JSON
+            if (billerData.getPlanAdditionalInfo() != null) {
+                entity.setPlanAdditionalInfo(objectMapper.writeValueAsString(billerData.getPlanAdditionalInfo()));
             }
             
             billerInfoRepository.save(entity);
@@ -269,6 +328,166 @@ public class BillerInfoService {
         } catch (Exception e) {
             log.error("Failed to convert cached entity to response", e);
             throw new BillAvenueException("Failed to load cached biller info");
+        }
+    }
+    
+    /**
+     * Delete all biller info from database
+     */
+    public void deleteAllBillerInfo() {
+        log.info("Deleting all biller info from database");
+        billerInfoRepository.deleteAll();
+        log.info("All biller info deleted successfully");
+    }
+    
+    /**
+     * Delete a specific biller by ID
+     */
+    public void deleteBillerById(String billerId) {
+        log.info("Deleting biller info for billerId: {}", billerId);
+        
+        Optional<BillerInfo> biller = billerInfoRepository.findByBillerId(billerId);
+        if (biller.isEmpty()) {
+            throw new BillAvenueException("Biller not found with ID: " + billerId);
+        }
+        
+        billerInfoRepository.delete(biller.get());
+        log.info("Biller info deleted successfully for billerId: {}", billerId);
+    }
+    
+    /**
+     * Add a biller by fetching its info from BillAvenue
+     */
+    public BillerSummary addBillerInfo(String billerId) {
+        log.info("Adding biller info for billerId: {}", billerId);
+        
+        // Check if biller already exists
+        Optional<BillerInfo> existingBiller = billerInfoRepository.findByBillerId(billerId);
+        if (existingBiller.isPresent()) {
+            throw new BillAvenueException("Biller already exists with ID: " + billerId);
+        }
+        
+        try {
+            // Fetch biller info from BillAvenue API
+            BillerInfoRequest request = new BillerInfoRequest(billerId);
+            String xmlRequest = convertToXml(request);
+            
+            String encryptedRequest = encryptionService.encrypt(
+                    xmlRequest,
+                    config.getWorkingKey(),
+                    config.getIv()
+            );
+            
+            String requestId = requestIdGenerator.generate();
+            
+            String url = config.getBaseUrl() + config.getEndpoints().getBillerInfo() 
+                    + "?accessCode=" + config.getAccessCode()
+                    + "&requestId=" + requestId
+                    + "&ver=1.0"
+                    + "&instituteId=" + config.getInstituteId();
+            
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.TEXT_PLAIN);
+            HttpEntity<String> entity = new HttpEntity<>(encryptedRequest, headers);
+            
+            ResponseEntity<String> response = restTemplate.postForEntity(url, entity, String.class);
+            String responseBody = response.getBody();
+            
+            if (responseBody == null || responseBody.isEmpty()) {
+                throw new BillAvenueException("Empty response received from BillAvenue");
+            }
+            
+            String encryptedData;
+            if (responseBody.trim().startsWith("<")) {
+                BillAvenueApiResponse apiResponse = convertApiResponseFromXml(responseBody);
+                if (apiResponse.getSuccess() == null || !apiResponse.getSuccess()) {
+                    throw new BillAvenueException("API error: " + apiResponse.getMessage());
+                }
+                encryptedData = apiResponse.getData();
+            } else {
+                encryptedData = responseBody.trim();
+            }
+            
+            String decryptedResponse = encryptionService.decrypt(
+                    encryptedData.trim(),
+                    config.getWorkingKey(),
+                    config.getIv()
+            );
+            
+            BillerInfoResponse billerInfoResponse = convertFromXml(decryptedResponse);
+            
+            // Check response code
+            if (!"000".equals(billerInfoResponse.getResponseCode())) {
+                String errorMsg = "Failed to add biller. Response code: " + billerInfoResponse.getResponseCode();
+                if (billerInfoResponse.getErrorInfo() != null && 
+                    billerInfoResponse.getErrorInfo().getError() != null && 
+                    !billerInfoResponse.getErrorInfo().getError().isEmpty()) {
+                    errorMsg += " - " + billerInfoResponse.getErrorInfo().getError().get(0).getErrorMessage();
+                }
+                throw new BillAvenueException(errorMsg);
+            }
+            
+            // Save to database
+            saveBillerInfoToDatabase(billerInfoResponse, decryptedResponse);
+            
+            // Return summary
+            if (billerInfoResponse.getBiller() != null && !billerInfoResponse.getBiller().isEmpty()) {
+                BillerInfoResponse.Biller biller = billerInfoResponse.getBiller().get(0);
+                return new BillerSummary(
+                    biller.getBillerId(),
+                    biller.getBillerName(),
+                    biller.getBillerCategory()
+                );
+            }
+            
+            throw new BillAvenueException("Failed to add biller: No biller data in response");
+            
+        } catch (BillAvenueException e) {
+            throw e;
+        } catch (Exception e) {
+            log.error("Error adding biller info", e);
+            throw new BillAvenueException("Failed to add biller: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * Get all billers from database
+     */
+    public List<BillerSummary> getAllBillers() {
+        log.info("Fetching all billers from database");
+        
+        List<BillerInfo> billers = billerInfoRepository.findAll();
+        
+        return billers.stream()
+            .map(biller -> {
+                List<BillerSummary.InputParam> inputParams = new ArrayList<>();
+                if (biller.getBillerInputParams() != null) {
+                    inputParams = biller.getBillerInputParams().stream()
+                        .map(param -> new BillerSummary.InputParam(
+                            param.getParamName(),
+                            param.getDataType(),
+                            "true".equalsIgnoreCase(param.getIsOptional()),
+                            parseInteger(param.getMinLength()),
+                            parseInteger(param.getMaxLength())
+                        ))
+                        .toList();
+                }
+                
+                return new BillerSummary(
+                    biller.getBillerId(),
+                    biller.getBillerName(),
+                    biller.getBillerCategory(),
+                    inputParams
+                );
+            })
+            .toList();
+    }
+    
+    private Integer parseInteger(String value) {
+        try {
+            return value != null ? Integer.parseInt(value) : null;
+        } catch (NumberFormatException e) {
+            return null;
         }
     }
 }

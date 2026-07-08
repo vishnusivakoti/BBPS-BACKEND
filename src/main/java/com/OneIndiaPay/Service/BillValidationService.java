@@ -38,6 +38,11 @@ public class BillValidationService {
         
         log.info("=== Starting Bill Validation for Biller ID: {} ===", request.getBillerId());
         
+        // Set default agentId if not provided
+        if (request.getAgentId() == null || request.getAgentId().isEmpty()) {
+            request.setAgentId("CC01CC01513515340681");
+        }
+        
         try {
             String xmlRequest = convertToXml(request);
             log.info("XML Request created:\n{}", xmlRequest);
@@ -47,9 +52,13 @@ public class BillValidationService {
                     config.getWorkingKey(),
                     config.getIv()
             );
+            log.info("Request encrypted successfully. Length: {}", encryptedRequest.length());
             
             String requestId = requestIdGenerator.generate();
+            log.info("Generated Request ID: {}", requestId);
+            
             String url = config.getBaseUrl() + "/extBillValCntrl/billValidationRequest/xml";
+            log.info("API URL: {}", url);
             
             MultiValueMap<String, String> formData = new LinkedMultiValueMap<>();
             formData.add("accessCode", config.getAccessCode());
@@ -66,12 +75,24 @@ public class BillValidationService {
             log.info("Sending POST request to BillAvenue...");
             ResponseEntity<String> response = restTemplate.postForEntity(url, entity, String.class);
             
+            log.info("Response received. Status: {}", response.getStatusCode());
+            
+            String responseBody = response.getBody();
+            if (responseBody == null || responseBody.isEmpty()) {
+                throw new BillAvenueException("Empty response received");
+            }
+            
+            log.info("Response body length: {}", responseBody.length());
+            
+            String encryptedData = responseBody.trim();
+            
             String decryptedResponse = encryptionService.decrypt(
-                    response.getBody().trim(),
+                    encryptedData,
                     config.getWorkingKey(),
                     config.getIv()
             );
             
+            log.info("Response decrypted successfully");
             log.info("Decrypted XML Response:\n{}", decryptedResponse);
             
             BillValidationResponse validationResponse = convertFromXml(decryptedResponse);
@@ -95,9 +116,7 @@ public class BillValidationService {
             
             StringWriter writer = new StringWriter();
             marshaller.marshal(request, writer);
-            
             return writer.toString();
-            
         } catch (Exception e) {
             log.error("Failed to convert request to XML", e);
             throw new RuntimeException("XML conversion failed", e);
@@ -108,10 +127,8 @@ public class BillValidationService {
         try {
             JAXBContext context = JAXBContext.newInstance(BillValidationResponse.class);
             Unmarshaller unmarshaller = context.createUnmarshaller();
-            
             StringReader reader = new StringReader(xml);
             return (BillValidationResponse) unmarshaller.unmarshal(reader);
-            
         } catch (Exception e) {
             log.error("Failed to parse XML response", e);
             throw new RuntimeException("XML parsing failed: " + e.getMessage(), e);

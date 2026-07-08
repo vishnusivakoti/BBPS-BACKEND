@@ -126,12 +126,7 @@ public class BillPaymentService {
                 request.setAdditionalInfo(null);
             }
             
-            // Set amountTags to empty string if null for adhoc billers
-            if ("true".equals(request.getBillerAdhoc()) && request.getAmountInfo() != null) {
-                if (request.getAmountInfo().getAmountTags() == null) {
-                    request.getAmountInfo().setAmountTags("");
-                }
-            }
+            // No need to set amountTags - it's now a List
             
             JAXBContext context = JAXBContext.newInstance(BillPaymentRequest.class);
             Marshaller marshaller = context.createMarshaller();
@@ -182,7 +177,7 @@ public class BillPaymentService {
             transaction.setBillerName(request.getBillerResponse() != null ? request.getBillerResponse().getCustomerName() : "");
             transaction.setTransactionRefId(response.getTxnRefId() != null ? response.getTxnRefId() : "");
             transaction.setRequestId(request.getPaymentRefId() != null ? request.getPaymentRefId() : "");
-            transaction.setAmount(request.getAmountInfo() != null ? request.getAmountInfo().getAmount() : "0");
+            transaction.setAmount(request.getAmountInfo() != null ? String.valueOf(request.getAmountInfo().getAmount()) : "0");
             transaction.setCustomerMobile(request.getCustomerInfo() != null ? request.getCustomerInfo().getCustomerMobile() : "");
             transaction.setConsumerNumber(request.getInputParams() != null && !request.getInputParams().getInput().isEmpty() 
                 ? request.getInputParams().getInput().get(0).getParamValue() : "");

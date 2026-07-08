@@ -14,7 +14,7 @@ import java.util.List;
 @XmlRootElement(name = "billPaymentRequest")
 @XmlAccessorType(XmlAccessType.FIELD)
 @XmlType(propOrder = {"agentId", "billerAdhoc", "agentDeviceInfo", "customerInfo", "billerId", 
-                      "inputParams", "billerResponse", "additionalInfo", "paymentRefId", 
+                      "inputParams", "billerResponse", "additionalInfo", "planDetails", "paymentRefId", 
                       "amountInfo", "paymentMethod", "paymentInfo"})
 public class BillPaymentRequest {
     
@@ -25,7 +25,7 @@ public class BillPaymentRequest {
     private String billerId;
     
     @XmlElement(name = "billerAdhoc")
-    private String billerAdhoc;
+    private Boolean billerAdhoc;
     
     @XmlElement(name = "agentDeviceInfo")
     private AgentDeviceInfo agentDeviceInfo;
@@ -42,6 +42,9 @@ public class BillPaymentRequest {
     @XmlElement(name = "additionalInfo")
     private AdditionalInfo additionalInfo;
     
+    @XmlElement(name = "planDetails")
+    private PlanDetails planDetails;
+    
     @XmlElement(name = "paymentRefId")
     private String paymentRefId;
     
@@ -56,12 +59,13 @@ public class BillPaymentRequest {
     
     @Data
     @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(propOrder = {"ip", "initChannel", "mac", "app", "imei", "os"})
     public static class AgentDeviceInfo {
-        @XmlElement(name = "initChannel")
-        private String initChannel;
-        
         @XmlElement(name = "ip")
         private String ip;
+        
+        @XmlElement(name = "initChannel")
+        private String initChannel;
         
         @XmlElement(name = "mac")
         private String mac;
@@ -78,8 +82,12 @@ public class BillPaymentRequest {
     
     @Data
     @XmlAccessorType(XmlAccessType.FIELD)
-    @XmlType(propOrder = {"customerMobile", "customerEmail", "customerAdhaar", "REMITTER_NAME", "customerPan"})
+    @XmlType(propOrder = {"REMITTER_NAME", "customerMobile", "customerEmail", "customerAdhaar", "customerPan"})
     public static class CustomerInfo {
+        @XmlElement(name = "REMITTER_NAME")
+        @com.fasterxml.jackson.annotation.JsonProperty("REMITTER_NAME")
+        private String REMITTER_NAME;
+        
         @XmlElement(name = "customerMobile")
         private String customerMobile;
         
@@ -88,10 +96,6 @@ public class BillPaymentRequest {
         
         @XmlElement(name = "customerAdhaar")
         private String customerAdhaar;
-        
-        @XmlElement(name = "REMITTER_NAME")
-        @com.fasterxml.jackson.annotation.JsonProperty("REMITTER_NAME")
-        private String REMITTER_NAME;
         
         @XmlElement(name = "customerPan")
         private String customerPan;
@@ -118,19 +122,30 @@ public class BillPaymentRequest {
     @XmlAccessorType(XmlAccessType.FIELD)
     public static class AmountInfo {
         @XmlElement(name = "amount")
-        private String amount;  // Amount in paise
+        private Long amount;
         
         @XmlElement(name = "currency")
-        private String currency = "356";  // INR
+        private Integer currency;
         
         @XmlElement(name = "custConvFee")
-        private String custConvFee = "0";
+        private Integer custConvFee;
         
         @XmlElement(name = "CCF1")
+        @com.fasterxml.jackson.annotation.JsonProperty("CCF1")
         private String CCF1;
         
         @XmlElement(name = "amountTags")
-        private String amountTags;
+        private List<AmountTag> amountTags;
+    }
+    
+    @Data
+    @XmlAccessorType(XmlAccessType.FIELD)
+    public static class AmountTag {
+        @XmlElement(name = "tagName")
+        private String tagName;
+        
+        @XmlElement(name = "tagValue")
+        private String tagValue;
     }
     
     @Data
@@ -148,7 +163,12 @@ public class BillPaymentRequest {
     
     @Data
     @XmlAccessorType(XmlAccessType.FIELD)
+    @XmlType(propOrder = {"PAYMENT_ACCOUNT_INFO", "info"})
     public static class PaymentInfo {
+        @XmlElement(name = "PAYMENT_ACCOUNT_INFO")
+        @com.fasterxml.jackson.annotation.JsonProperty("PAYMENT_ACCOUNT_INFO")
+        private String PAYMENT_ACCOUNT_INFO;
+        
         @XmlElement(name = "info")
         private List<Info> info;
     }
@@ -210,5 +230,15 @@ public class BillPaymentRequest {
     public static class AdditionalInfo {
         @XmlElement(name = "info")
         private List<Info> info;
+    }
+    
+    @Data
+    @XmlAccessorType(XmlAccessType.FIELD)
+    public static class PlanDetails {
+        @XmlElement(name = "Id")
+        private String Id;
+        
+        @XmlElement(name = "type")
+        private String type;
     }
 }

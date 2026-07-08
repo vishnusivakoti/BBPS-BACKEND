@@ -1,12 +1,18 @@
 package com.OneIndiaPay.dto;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import javax.xml.bind.annotation.*;
 import java.util.List;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 @XmlRootElement(name = "billValidationRequest")
 @XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(propOrder = {"agentId", "billerId", "inputParams"})
 public class BillValidationRequest {
     
     @XmlElement(name = "agentId")
